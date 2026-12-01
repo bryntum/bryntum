@@ -165,10 +165,11 @@
 /* Esbuild does not transpile @starging-style when using the more elegant nested syntax further above */
 @starting-style {
     .b-event-resize.b-sch-horizontal {
+        /* Not for .b-sch-event-wrap-resizing, other selected events resized along must show their handles at */
+        /* once, growing them in reads as the event edges animating */
         .b-sch-event-wrap.b-hover,
         .b-sch-event-wrap:hover,
-        .b-sch-event-wrap.b-unhover,
-        .b-sch-event-wrap-resizing {
+        .b-sch-event-wrap.b-unhover {
             /* Shared between both handles, > to not propagate into nested events */
             > .b-sch-event-resizable-true,
             > .b-sch-event-resizable-start,
@@ -185,8 +186,7 @@
     .b-event-resize.b-sch-vertical {
         .b-sch-event-wrap.b-hover,
         .b-sch-event-wrap:hover,
-        .b-sch-event-wrap.b-unhover,
-        .b-sch-event-wrap-resizing {
+        .b-sch-event-wrap.b-unhover {
             /* Shared between both handles, > to not propagate into nested events */
             > .b-sch-event-resizable-true,
             > .b-sch-event-resizable-start,

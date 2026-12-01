@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/-Angular-DD0031?style=flat-square&logo=angular&logoColor=white" alt="Angular">
   <img src="https://img.shields.io/badge/-Vue-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D" alt="Vue">
   <img src="https://img.shields.io/badge/-JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=000" alt="JavaScript">
-  <a href="https://forum.bryntum.com"><img src="https://img.shields.io/badge/forum-ask%20a%20question-6b7280?style=flat-square" alt="Forum"></a>
+  <a href="https://github.com/bryntum/bryntum/issues"><img src="https://img.shields.io/badge/issues-ask%20a%20question-6b7280?style=flat-square" alt="Issues"></a>
 </p>
 
 <p align="center">
@@ -37,6 +37,7 @@
   <b><a href="#why-bryntum">Why Bryntum</a></b> ·
   <b><a href="#community-core-and-enterprise-tiers">Editions</a></b> ·
   <b><a href="#about-this-repository">This repository</a></b> ·
+  <b><a href="#contributing">Contributing</a></b> ·
   <b><a href="#support-and-community">Support</a></b>
 </p>
 
@@ -265,6 +266,7 @@ bryntum/
 ├── lib/                     Source of each product as ES modules (lib/Core, lib/Grid, ...)
 ├── examples/                Demos for Angular, React and Vue (examples/<Product>/<framework>/<demo>)
 ├── tsconfig.json            Compiles the scheduling engine, see below
+├── CONTRIBUTING.md          How to report issues and contribute code
 └── LICENSE                  MIT
 ```
 
@@ -298,19 +300,27 @@ Found a bug or have a feature request? Search the [existing issues](https://gith
 first, then open a new one from the templates. For bugs, reproduce the problem in one of our
 [online demos](https://bryntum.com/examples) or include a small test case. Reports with clear steps get fixed sooner.
 
-For questions and help, visit the [Bryntum Forum](https://forum.bryntum.com/).
+Usage questions belong here too. Open an issue and say that it is a question, not a bug. Answers come from whoever
+has time, so there is no promised response time.
 
 ## Contributing
 
-This repository is a nightly copy, pull requests cannot be merged here directly. If you have a fix, open an issue
-describing it, with a link to your branch or a patch.
+Contributions are welcome, and there is no contributor license agreement to sign: they come in under the same MIT
+license this repository goes out under.
+
+Because `lib/` here is a nightly copy, a pull request cannot be merged into this repository, the next publish would
+overwrite it. We still take pull requests: each accepted one is applied in the internal repository and reaches `lib/`
+with the following night's publish, after which the pull request is closed.
+
+[**CONTRIBUTING.md**](./CONTRIBUTING.md) walks through the whole flow, what you can change here, the code style and
+how your contribution is licensed.
 
 ## Support and community
 
 | Need | Where to go |
 |:--|:--|
-| 💬 **Questions and help** | [Bryntum Forum](https://forum.bryntum.com/) |
-| 🐛 **Bugs and feature requests** | [GitHub issues](https://github.com/bryntum/bryntum/issues) |
+| 💬 **Questions, bugs and feature requests** | [GitHub issues](https://github.com/bryntum/bryntum/issues) |
+| 🎫 **Support for a commercial edition** | [Bryntum Forum](https://forum.bryntum.com/), for licence holders |
 | 📚 **Documentation** | [Docs](https://bryntum.com/docs/) |
 | 🏢 **Licensing and commercial editions** | [Contact us](https://bryntum.com/contact) |
 
