@@ -1,0 +1,76 @@
+# Closes the community pull requests that a nightly publish carries, and links the commit that published them.
+#
+# This file runs in the PUBLIC repository, github.com/bryntum/bryntum, as .github/workflows/close-ported-prs.yml,
+# and the nightly publish puts it there: it is a `templates` entry and an `ownedEntries` entry of
+# scripts/config/grunt-config-community.js, like README.md. Edit it here, never there, a publish overwrites it.
+# The issue templates beside it in .github/ are not owned and stay as they are.
+#
+# The nightly job pushes with the SSH key of `bryntumbot`, an ordinary account, so its push triggers this workflow.
+# The exception GitHub documents is a push made with a GITHUB_TOKEN, which does not.
+
+name: Close ported pull requests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit to read the Ported-PR trailers of, for a rehearsal
+        required: true
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close-ported-prs:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout the publish commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha || github.sha }}
+
+      - name: Close every pull request the commit ports
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ inputs.sha || github.sha }}
+        run: |
+          set -euo pipefail
+
+          # `Ported-PR: bryntum/bryntum#412`, git parses trailers in the last paragraph only. Read in two steps:
+          # a `git log` failure must still stop the step, while most nights port nothing and `sed` has to be able
+          # to match nothing without `pipefail` failing the run
+          trailers=$(git log -1 --format='%(trailers:key=Ported-PR,valueonly)' "$SHA")
+          numbers=$(printf '%s' "$trailers" | sed -n 's/.*#\([0-9][0-9]*\)$/\1/p' | sort -u)
+
+          if [ -z "$numbers" ]; then
+            echo "No Ported-PR trailer on $SHA, nothing to close"
+            exit 0
+          fi
+
+          failed=0
+
+          # Each number is handled on its own: one deleted or already closed pull request must not strand the rest
+          for number in $numbers; do
+            state=$(gh pr view "$number" --json state --jq .state 2>/dev/null) || {
+              echo "::warning::Pull request #$number cannot be read, skipped"
+              failed=1
+              continue
+            }
+
+            if [ "$state" != "OPEN" ]; then
+              echo "Pull request #$number is already $state, skipped"
+              continue
+            fi
+
+            gh pr comment "$number" --body "Your change was published in ${{ github.server_url }}/${{ github.repository }}/commit/$SHA, which credits you as a co-author. Thank you!
+
+          This pull request is closed rather than merged: the repository is a one-way copy, so the change was ported into Bryntum's internal repository and reached \`lib/\` with that publish. See [CONTRIBUTING.md](${{ github.server_url }}/${{ github.repository }}/blob/main/CONTRIBUTING.md)." && gh pr close "$number" || {
+              echo "::warning::Pull request #$number could not be closed"
+              failed=1
+            }
+          done
+
+          exit $failed
