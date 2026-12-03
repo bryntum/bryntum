@@ -401,8 +401,7 @@
                         background : var(--b-calendar-event-color);
                     }
 
-                    .b-cal-event-icon,
-                    .b-cal-recurrence-icon,
+                    .b-icon:where(:not(.b-tool, .b-use-text-color *)),
                     .b-cal-event-body {
                         color : var(--b-calendar-event-reveal-color);
                     }

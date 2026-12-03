@@ -197,6 +197,9 @@
 
     /* Colorize */
     --b-task-board-card-selected-background : var(--b-neutral-90);
+
+    /* Gantt: darkens bright primary colors more, for percent bar contrast on the dark task background */
+    --b-gantt-task-percent-background : color-mix(in srgb, color-mix(in oklch, var(--b-primary), black 60%), transparent 70%);
 }
 
 /* Override specific event styles in Scheduler */

@@ -273,6 +273,14 @@
     --b-tree-expander-icon-font-size                  : 1em;
 }
 
+.b-colorize:not(.b-nothing) {
+    /* Gantt: darkens bright primary colors more, for percent bar contrast on the dark task background */
+    --b-gantt-task-percent-background : light-dark(
+        color-mix(in srgb, var(--b-primary), transparent 70%),
+        color-mix(in srgb, color-mix(in oklch, var(--b-primary), black 60%), transparent 70%)
+    );
+}
+
 /* Theme meta data */
 .b-theme-info {
     --b-theme-name             : "Fluent2";

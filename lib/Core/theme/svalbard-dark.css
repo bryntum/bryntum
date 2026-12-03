@@ -155,6 +155,9 @@
     /* Scheduler */
     --b-resource-time-range-background : var(--b-primary-70);
     --b-resource-time-range-color      : var(--b-primary-70);
+
+    /* Gantt: darkens bright primary colors more, for percent bar contrast on the dark task background */
+    --b-gantt-task-percent-background : color-mix(in srgb, color-mix(in oklch, var(--b-primary), black 60%), transparent 70%);
 }
 
 /* Override specific event styles in Scheduler */

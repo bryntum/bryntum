@@ -314,6 +314,12 @@
 
     /* TaskBoard */
     --b-task-board-card-selected-background : light-dark(var(--b-primary-96), var(--b-neutral-90));
+
+    /* Gantt: darkens bright primary colors more, for percent bar contrast on the dark task background */
+    --b-gantt-task-percent-background : light-dark(
+        color-mix(in srgb, var(--b-primary), transparent 70%),
+        color-mix(in srgb, color-mix(in oklch, var(--b-primary), black 60%), transparent 70%)
+    );
 }
 
 /* Override specific event styles in Scheduler. The light values match the defaults from

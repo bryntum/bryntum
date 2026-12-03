@@ -384,3 +384,15 @@
 }
 
 /* endregion */
+
+/* region Percent bar */
+
+/* Themes can set --b-gantt-task-percent-background on the task element, to resolve it against the task's own color.
+   The bar follows the effective style: the wrapper's for a task or a segment inheriting its style, the segment's own
+   for a segment with a style. */
+.b-gantt-task-wrap.b-style-gantt .b-task-percent-bar:not(.b-segment-styled .b-task-percent-bar),
+.b-gantt-task-wrap .b-sch-event-segment.b-segment-styled.b-style-gantt .b-task-percent-bar {
+    --b-percent-bar-background : var(--b-gantt-task-percent-background, color-mix(in srgb, var(--b-primary), transparent 70%));
+}
+
+/* endregion */
