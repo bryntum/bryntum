@@ -398,7 +398,7 @@
     &.b-six-minute-ticks {
         &.b-day-view-hour-height-level-2 {
             /* Twelve minute ticks */
-            --bi-subtick-count : 6;
+            --bi-subtick-count : 5;
             --bi-tick-height   : var(--bi-twelve-minute-height);
         }
 
@@ -1173,8 +1173,9 @@
     }
 }
 
-/* Transitions blocked in certain scenarios, such as full refresh */
-.b-day-view.b-no-transitions {
+/* Transitions blocked in certain scenarios, such as full refresh. */
+/* DayView flags only the elements which contain events, see DayView#blockEventTransitions */
+:is(.b-day-view, .b-day-view-day-container, .b-day-view-all-day-row).b-no-transitions {
     * {
         transition : none !important;
     }

@@ -193,9 +193,8 @@
         }
     }
 
-    /* Hide splitter if not having two siblings */
-    &:last-child,
-    &:first-child {
+    /* Hide splitter if not having two siblings, unless it only resizes one of them (a side is excluded) */
+    &:not(.b-splitter-one-sided):is(:last-child, :first-child) {
         visibility : hidden;
         flex       : 0;
         min-width  : 0;
