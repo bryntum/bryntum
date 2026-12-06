@@ -123,9 +123,11 @@
         gap : 0;
     }
 
-    /* When dragging a splitter, disable transitions on all immediate child elements so widths move with pointer */
+    /* When dragging a splitter, disable transitions on all immediate child elements so widths move with pointer.
+     * The splitter tags its content element (a :has() rule styling the descendants would restyle the whole subtree
+     * of every content element as a child is added to it) */
 
-    &:has(> .b-splitter.b-moving) {
+    &.b-splitter-moving {
         * {
             transition : none !important;
         }
