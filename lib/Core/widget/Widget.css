@@ -218,7 +218,8 @@ body:not(.b-siesta-testing) {
         &.b-centered {
             top                : 50%;
             inset-inline-start : 50%;
-            z-index            : var(--b-widget-centered-z-index);
+            /* Ugly but needed to prevent overriding z-index by host CSS */
+            z-index            : var(--b-widget-centered-z-index) !important;
             translate          : calc(-50% * var(--b-rtl-negate)) -50%;
         }
     }
@@ -425,7 +426,8 @@ body:not(.b-siesta-testing) {
         transition         : opacity 0.2s;
         top                : 0;
         inset-inline-start : 0;
-        z-index            : var(--b-floating-z-index);
+        /* Ugly but needed to prevent overriding z-index by host CSS */
+        z-index            : var(--b-floating-z-index) !important;
 
         &:not(.b-popup) {
             box-shadow    : var(--b-widget-floating-box-shadow);
