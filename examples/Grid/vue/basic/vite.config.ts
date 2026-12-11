@@ -4,6 +4,10 @@ import vue from '@vitejs/plugin-vue';
 // https://vitejs.dev/config/
 export default defineConfig({
     plugins      : [vue()],
+    resolve      : {
+        // src/lib is a symlink to the React Vite demo folder, resolve it inside this project
+        preserveSymlinks : true
+    },
     optimizeDeps : {
         include : []
     },

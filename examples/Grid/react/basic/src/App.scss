@@ -15,28 +15,8 @@
   height: 100vh;
 }
 
-.selected-row {
-  margin-inline-end: 1em;
-  font-size: 0.9em;
-  line-height: 0.9em;
-  text-transform: uppercase;
-  text-align: right;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-
-  span {
-    font-size: 1.1em;
-    font-weight: 800;
-  }
-}
-
-.small-text {
-  font-size: 0.7em;
-}
-
-.yes-button,
-.no-button {
-    flex    : 1;
-    border  : none;
-    outline : none;
+.color-swatch {
+    width         : 1.5em;
+    height        : 1.5em;
+    border-radius : 50%;
 }

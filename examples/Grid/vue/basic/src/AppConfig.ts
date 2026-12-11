@@ -1,35 +1,20 @@
-import { DataGenerator } from '@bryntum/core-community';
-import { type BryntumGridProps } from '@bryntum/grid-vue-community';
+import type { BryntumGridProps } from '@bryntum/grid-vue-community';
+import { colorColumn, gridConfig } from './lib/gridConfig';
 
-export const gridProps : BryntumGridProps = {
+export const gridProps = {
+    ...gridConfig,
+
+
+
     columns : [
+        ...gridConfig.columns,
         {
-            type   : 'column',
-            text   : 'Name',
-            field  : 'name',
-            flex   : 2,
-            editor : {
-                type     : 'textfield',
-                required : true
+            ...colorColumn,
+            vue : true,
+            // ColorRenderer is registered globally in main.ts
+            renderer({ value } : { value : string }) {
+                return { is : 'ColorRenderer', value };
             }
-        }, {
-            type  : 'number',
-            text  : 'Age',
-            field : 'age',
-            width : 100
-        }, {
-            type  : 'column',
-            text  : 'City',
-            field : 'city',
-            flex  : 1
-        }, {
-            type  : 'column',
-            text  : 'Food',
-            field : 'food',
-            flex  : 1
-        },
-
-    ],
-
-    data : DataGenerator.generateData(50)
-};
+        }
+    ]
+} satisfies BryntumGridProps;

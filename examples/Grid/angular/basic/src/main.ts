@@ -1,16 +1,15 @@
-import { enableProdMode } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-
-import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
+import { ErrorHandler } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { App } from './app/app';
+import { AppErrorHandler } from './app/error.handler';
 
 // Core and Enterprise tiers: register your license key before the first Bryntum component is created.
 // The Community tier needs no key. See the Licensing guide.
 // (globalThis.bryntum ??= {}).licenseKey = 'your-license-key';
 
-if (environment.production) {
-    enableProdMode();
-}
-
-platformBrowserDynamic().bootstrapModule(AppModule)
-    .catch(err => console.error(err));
+bootstrapApplication(App, {
+    providers : [
+        // Surface errors instead of letting Angular swallow them (relied on by the Bryntum examples framework)
+        { provide : ErrorHandler, useClass : AppErrorHandler }
+    ]
+}).catch(err => console.error(err));

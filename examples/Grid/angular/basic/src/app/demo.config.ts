@@ -1,33 +1,19 @@
-import { DataGenerator } from '@bryntum/core-community';
-import { BryntumGridProps } from '@bryntum/grid-angular-community';
+import { StringHelper } from '@bryntum/core-community';
+import type { BryntumGridProps } from '@bryntum/grid-angular-community';
+import { colorColumn, gridConfig } from './lib/gridConfig';
 
 export const gridProps = {
+    ...gridConfig,
 
     columns : [
+        ...gridConfig.columns,
         {
-            text   : 'Name',
-            field  : 'name',
-            flex   : 2,
-            editor : {
-                type     : 'textfield',
-                required : true
+            ...colorColumn,
+            // The renderer outputs HTML: a <color-renderer> custom element, registered in App
+            htmlEncode : false,
+            renderer({ value } : { value : string }) {
+                return StringHelper.xss`<color-renderer value="${value}"></color-renderer>`;
             }
-        }, {
-            text  : 'Age',
-            field : 'age',
-            width : 100,
-            type  : 'number'
-        }, {
-            text  : 'City',
-            field : 'city',
-            flex  : 1
-        }, {
-            text  : 'Food',
-            field : 'food',
-            flex  : 1
-        },
-
-    ],
-
-    data : DataGenerator.generateData(50)
+        }
+    ]
 } satisfies BryntumGridProps;
