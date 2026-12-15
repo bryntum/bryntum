@@ -163,8 +163,9 @@
 
     --b-slide-toggle-background                       : var(--b-primary-97);
     --b-slide-toggle-hover-background                 : var(--b-primary-97);
-    --b-slide-toggle-checked-hovered-thumb-background : light-dark(var(--b-primary-95), var(--b-neutral-55));
-    --b-slide-toggle-checked-border-color             : var(--b-widget-border-color);
+    --b-slide-toggle-checked-thumb-background         : light-dark(var(--b-primary-100), var(--b-neutral-0));
+    --b-slide-toggle-checked-hovered-thumb-background : light-dark(var(--b-primary-95), var(--b-neutral-30));
+    --b-slide-toggle-checked-border-color             : light-dark(var(--b-primary-100), var(--b-neutral-0));
     --b-slide-toggle-checked-background               : var(--b-primary-65);
     --b-slide-toggle-checked-hover-background         : var(--b-primary-65);
 
