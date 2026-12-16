@@ -100,6 +100,12 @@ export type CompiledSchedule = {
      * @returns {Array|0} Array of `[rangeStart, rangeEnd]` tuples, or `0` if none found
      */
     prevRange(count? : number, startDate? : Date, endDate? : Date) : [Date?, Date?][] | 0
+
+    /**
+     * `true` once a query on this schedule has stopped at the limit of 1,000,000 attempts. That query returned an
+     * incomplete result, which happens when the schedule matches too often, like `every 1 sec`.
+     */
+    readonly exceededMaxAttempts? : boolean
 };
 
 /**
@@ -615,6 +621,8 @@ class CompiledScheduleImpl implements CompiledSchedule {
     private readonly exceptions    : CompiledConstraint[];
     private readonly exceptionsLen : number;
 
+    exceededMaxAttempts : boolean = false;
+
     constructor(definition : ScheduleDefinition, compile : (s : ScheduleConstraint) => CompiledConstraint) {
         if (!definition) {
             throw new Error("Missing schedule definition.");
@@ -644,7 +652,7 @@ class CompiledScheduleImpl implements CompiledSchedule {
     /**
      * Core iteration engine shared by `next` / `prev` / `nextRange` / `prevRange` / `isValid`.
      * When `isRange` is set, emits `[start, end]` tuples (merging adjacent ranges) instead of
-     * single dates. Bounded by a 1e6 maxAttempts safety counter.
+     * single dates. Bounded by a 1e6 maxAttempts safety counter, reaching it sets [[exceededMaxAttempts]].
      */
     private getInstances(dir : string, count : number, startDate? : Date, endDate? : Date, isRange? : boolean) : any {
         const
@@ -727,6 +735,11 @@ class CompiledScheduleImpl implements CompiledSchedule {
             }
 
             loopCount--;
+        }
+
+        // The post-decrement leaves -1 only when the counter ran out
+        if (maxAttempts < 0) {
+            this.exceededMaxAttempts = true;
         }
 
         for (let i = 0, len = results.length; i < len; i++) {

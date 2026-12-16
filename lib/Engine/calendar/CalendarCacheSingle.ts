@@ -9,7 +9,7 @@ import DateHelper from "../../Core/helper/DateHelper.js"
 
 import { CalendarIntervalType, TreatInconsistentIntervals } from "../scheduling/Types.js"
 import { MAX_DATE, MIN_DATE } from "../util/Constants.js"
-import { CalendarIntervalParser } from "../util/calendar_interval_parser/CalendarIntervalParser.js"
+import { CalendarIntervalParser, CompiledSchedule } from "../util/calendar_interval_parser/CalendarIntervalParser.js"
 
 const everySingleDaySchedule = CalendarIntervalParser.compile(CalendarIntervalParser.parseText('every 1 day'))
 
@@ -150,6 +150,9 @@ export class CalendarCacheSingle extends CalendarCache<CalendarCacheInterval, Ca
         // indicates the recurring end should be calculated as the recurring start day end
         const useEndOfDay : boolean     = !endSchedule || endSchedule === 'EOD'
 
+        // an interval found to match too often is skipped on every later fill, without searching again
+        if (startSchedule.exceededMaxAttempts || endSchedule?.exceededMaxAttempts) return
+
         let wrappingStartDate : Date    = startDate
         let wrappingEndDate : Date      = endDate
 
@@ -192,7 +195,7 @@ export class CalendarCacheSingle extends CalendarCache<CalendarCacheInterval, Ca
         let startDates : Date[] = startSchedule.next(Infinity, wrappingStartDate, new Date(wrappingEndDate.getTime() - 1000))
 
         // schedule is empty for the interval of interest, do nothing
-        if (!startDates?.length) return
+        if (!startDates?.length || this.skipOverLimitInterval(interval, startSchedule)) return
 
         // at this point `startDates` is a non-empty array
 
@@ -200,7 +203,7 @@ export class CalendarCacheSingle extends CalendarCache<CalendarCacheInterval, Ca
             ? startDates.map(date => eodDateHelper.getStartOfNextDay(date, true))
             : endSchedule.next(Infinity, wrappingStartDate, wrappingEndDate)
 
-        if (!endDates?.length) return
+        if (!endDates?.length || !useEndOfDay && this.skipOverLimitInterval(interval, endSchedule)) return
 
         // If end date matches start date means the same recurrence rule is used for both (like "at 00:00")
         // Get rid of the first matching end date to shift ranges
@@ -333,6 +336,25 @@ export class CalendarCacheSingle extends CalendarCache<CalendarCacheInterval, Ca
         }
     }
 
+
+    /**
+     * A recurrence rule that matches too often, like `every 1 sec`, makes the parser stop at its limit of attempts with
+     * an incomplete list of occurrences. Caching that list would count the rest of the range wrong, so the interval is
+     * left out and a warning names it.
+     */
+    skipOverLimitInterval(interval : CalendarIntervalMixin, schedule : CompiledSchedule) : boolean {
+        if (schedule.exceededMaxAttempts) {
+            console.warn(
+                `Calendar "${this.calendar.name ?? this.calendar.id}": interval "${interval.name ?? interval.id}" is ` +
+                'ignored, its recurrence rule matches too often to compute. Check its recurrentStartDate and ' +
+                'recurrentEndDate'
+            )
+
+            return true
+        }
+
+        return false
+    }
 
     getUnspecifiedTimeIntervalForException(interval : CalendarIntervalMixin, data : Partial<UnspecifiedTimeIntervalModel> = {}) : UnspecifiedTimeIntervalModel {
 
