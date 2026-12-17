@@ -70,6 +70,8 @@
     .b-overflow-button {
         margin        : var(--b-toolbar-padding);
         place-content : center;
+        /* In the built CSS, Box.css comes after this file and gives the content flex-basis auto */
+        flex-shrink   : 0;
 
         /* Rotate scroll buttons when toolbar is docked left or right */
         &.b-rotate-vertical {
