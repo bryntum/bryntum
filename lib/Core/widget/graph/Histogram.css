@@ -117,12 +117,18 @@
      * Histogram outline color
      */
     --b-histogram-outline-color         : #f99;
+
+    /**
+     * Histogram background color
+     */
+    --b-histogram-background            : var(--b-neutral-100);
 }
 
 .b-histogram {
-    background-color : #fff;
     padding          : 1px;
     contain          : strict;
+
+    background       : var(--b-histogram-background);
 
     svg {
         * {
