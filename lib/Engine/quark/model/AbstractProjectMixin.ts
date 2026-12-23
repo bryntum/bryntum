@@ -110,6 +110,8 @@ export class AbstractProjectMixin extends Mixin(
 
         queuedDataReadyEvents     : Array<any>
 
+        chainedStoresToFill       : Map<any, boolean> | null
+
         /**
          * IANA timezone identifier for the project. In legacy mode (`useLegacyTimeZoneMode = true`), setting this
          * mutates record dates. In temporal mode (default), setting this makes the project a tz-cascade owner without

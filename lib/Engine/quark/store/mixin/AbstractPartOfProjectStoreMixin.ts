@@ -116,6 +116,42 @@ export class AbstractPartOfProjectStoreMixin extends Mixin(
         }
 
 
+        // The project writes what it calculated to the records one by one, chained stores then wait for all updates.
+        // Not for other changes, the user can for example add a record between the start of that phase and the writing.
+        // And as calculated data can affect what a chained store holds, it is checked again when the project is done
+        fillChainedStore (chainedStore : any, isUpdate : boolean = false) {
+            const
+                { project } = this,
+                isPostponed = isUpdate && project?.isWritingData
+
+            if (!isPostponed) {
+                chainedStore.fillFromMaster()
+            }
+
+            if (project && (project.isWritingData || !project.isEngineReady())) {
+                if (!project.chainedStoresToFill) {
+                    project.chainedStoresToFill = new Map()
+
+                    project.ion({
+                        dataReady () {
+                            const stores = project.chainedStoresToFill
+
+                            project.chainedStoresToFill = null
+
+                            stores.forEach((isStale, store) => !store.isDestroyed && store.fillFromMaster(!isStale))
+                        },
+                        // Ahead of other listeners, for them to find the chained stores filled
+                        prio : 1000,
+                        once : true
+                    })
+                }
+
+                // Stale if not filled above
+                project.chainedStoresToFill.set(chainedStore, isPostponed || project.chainedStoresToFill.get(chainedStore))
+            }
+        }
+
+
         //endregion
 
 
