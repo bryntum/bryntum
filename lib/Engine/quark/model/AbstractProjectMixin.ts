@@ -217,6 +217,12 @@ export class AbstractProjectMixin extends Mixin(
         isEngineReady () : boolean {
             throw new Error("Abstract method called")
         }
+
+
+        // Only the Basic engine can delay its calculations
+        get isDelayingCalculation () : boolean {
+            return false
+        }
     }
 
     return AbstractProjectMixin

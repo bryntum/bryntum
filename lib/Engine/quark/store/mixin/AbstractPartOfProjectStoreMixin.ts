@@ -128,7 +128,8 @@ export class AbstractPartOfProjectStoreMixin extends Mixin(
                 chainedStore.fillFromMaster()
             }
 
-            if (project && (project.isWritingData || !project.isEngineReady())) {
+            // A project that delays its calculations claims to be ready, although it has not calculated its data yet
+            if (project && (project.isWritingData || project.isDelayingCalculation || !project.isEngineReady())) {
                 if (!project.chainedStoresToFill) {
                     project.chainedStoresToFill = new Map()
 
